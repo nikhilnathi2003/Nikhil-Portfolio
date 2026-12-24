@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<title>ShortsSmith · Nikhil Nathi</title>
+<meta name="description" content="ShortsSmith turns one sentence into a finished short video. A case study by its founder and sole engineer, with videos the product generated.">
+<meta property="og:title" content="ShortsSmith · a case study by Nikhil Nathi">
+<meta property="og:image" content="https://nikhilnathi.vercel.app/assets/img/og.jpg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="index.html">Nikhil Nathi</a>
+  <nav aria-label="Main">
+   <a href="index.html#work">Work</a>
+   <a href="shortssmith.html" aria-current="page">ShortsSmith</a>
+   <a href="index.html#about">About</a>
+   <a href="index.html#contact">Contact</a>
+   <a href="resume.pdf">Résumé</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark">
+   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z"/></svg>
+  </button>
+ </div>
+</header>
+<main id="main">
+<div class="wrap">
+ <a class="textlink back" href="index.html#work"><span class="arrow" aria-hidden="true">→</span> All work</a>
+ <header class="phead">
+  <p class="eyebrow">Startup · Case study</p>
+  <h1>ShortsSmith</h1>
+  <p class="lead">Type one sentence and get back a finished vertical video. I am the founder and the only engineer, so the web app, the API, the video pipeline, the billing and the deployment are all my work.</p>
+  <div class="row" style="margin-top:30px">
+   <a class="btn solid" href="https://www.shortssmith.com">Visit shortssmith.com <span class="arrow" aria-hidden="true">→</span></a>
+   <a class="btn" href="#videos">Watch the videos</a>
+  </div>
+ </header>
+ <dl class="meta">
+  <div><dt>Role</dt><dd>Founder and sole engineer</dd></div>
+  <div><dt>Timeline</dt><dd>January 2026 to now</dd></div>
+  <div><dt>Status</dt><dd>Live, with paying customers</dd></div>
+  <div><dt>Code</dt><dd>Private. I am glad to walk through it.</dd></div>
+ </dl>
+ <div class="facts" style="border-top:0">
+  <div><b>110</b><span>people registered</span></div>
+  <div><b>1st</b><span>paying customer, through live Stripe billing</span></div>
+  <div><b>C$5.70</b><span>roughly what a 60-second AI video costs to generate</span></div>
+  <div><b>3</b><span>ways to make a video: narrated stills, filmed AI video, and stories with a recurring cast</span></div>
+ </div>
+ <p class="asof">Figures as of December 2026.</p>
+</div>
+
+<section class="sec dark" id="videos" style="margin-top:clamp(48px,7vw,96px)">
+ <div class="wrap">
+  <p class="eyebrow">The output</p>
+  <h2 class="h2">Every clip here came out of the product.</h2>
+  <p class="sec-intro mute">These clips loop without sound. The full video below has its narration.</p>
+  <div class="reel" id="reel"></div>
+  <div class="fullrow">
+   <div class="full"><div class="ph"><video controls playsinline preload="none" poster="assets/img/ss-full.jpg" aria-label="A complete 33-second video made by ShortsSmith, with narration"><source src="assets/video/ss-full.mp4" type="video/mp4"></video></div></div>
+   <div>
+    <p class="eyebrow">A complete video, with sound</p>
+    <h3>A full video, as the product delivers it.</h3>
+    <p>Thirty-three seconds: script, narration, pictures, motion and word-by-word captions, generated and assembled by the pipeline. Press play.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>Seven steps from a sentence to a short.</h2>
+  <ol class="steps">
+   <li><b>Topic</b><span>You type one line.</span></li>
+   <li><b>Script</b><span>A language model writes the narration and splits it into scenes.</span></li>
+   <li><b>Voice</b><span>ElevenLabs narrates it. A free voice takes over if that fails.</span></li>
+   <li><b>Frames</b><span>An opening picture is painted for every scene.</span></li>
+   <li><b>Motion</b><span>An image-to-video model films each picture.</span></li>
+   <li><b>Captions</b><span>Word-timed captions are burned into the picture.</span></li>
+   <li><b>Short</b><span>FFmpeg assembles the vertical MP4.</span></li>
+  </ol>
+ </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec">
+ <div class="wrap">
+  <p class="eyebrow">The hard parts</p>
+  <h2>What took the real engineering.</h2>
+  <div class="hard">
+   <div><h3>Same faces in every scene</h3><p>Each recurring character is painted from its own casting picture, and the script locks names and places word for word.</p></div>
+   <div><h3>No paying for bad footage</h3><p>Every opening frame is checked before it is sent to the video model, which is the expensive step.</p></div>
+   <div><h3>Cost per video</h3><p>I benchmarked four video models and buy clips at the real scene length. That brought a 60-second video to about C$5.70.</p></div>
+   <div><h3>Running it alone</h3><p>API on Render, GPU work on Modal, the site on Cloudflare Workers, accounts and data on Supabase, payments through Stripe.</p></div>
+  </div>
+  <p class="label" style="margin-top:44px">Built with</p>
+  <ul class="chips"><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Supabase</li><li>fal.ai</li><li>ElevenLabs</li><li>Modal</li><li>FFmpeg</li><li>Stripe</li><li>Cloudflare</li></ul>
+  <a class="next" href="index.html#ai"><span class="eyebrow">Keep going</span><b>The other projects <span class="arrow" aria-hidden="true">→</span></b></a>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Nikhil Goud Nathi · Windsor, Ontario</span><span><a href="mailto:nathinikhil28@gmail.com">Email</a> · <a href="https://linkedin.com/in/nikhilnathi">LinkedIn</a> · <a href="https://github.com/nikhilnathi2003">GitHub</a></span></div></footer>
+<script src="assets/site.js"></script>
+<script>
+document.getElementById('reel').innerHTML = ['lion', 'samurai', 'orca', 'pyramid', 'trex', 'caveman', 'skeleton', 'space'].map(c =>
+ `<div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/ss-${c}.jpg" aria-label="Short video generated by ShortsSmith"><source src="assets/video/ss-${c}.mp4" type="video/mp4"></video></div>`).join('');
+autoplayInView();
+</script>
+</body>
+</html>
