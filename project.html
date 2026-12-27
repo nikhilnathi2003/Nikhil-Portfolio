@@ -3,84 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<title>Project · Nikhil Nathi</title>
-<meta name="description" content="A project by Nikhil Nathi, with a recording of it running.">
+<noscript><style>html.js .ln>span{transform:none}html.js [data-reveal],html.js [data-fade]{opacity:1}</style></noscript>
+<title>Project · Nikhil Goud Nathi</title>
+<meta name="description" content="A project by Nikhil Goud Nathi.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="index.html">Nikhil Nathi</a>
-  <nav aria-label="Main">
-   <a href="index.html#work" aria-current="page">Work</a>
-   <a href="shortssmith.html">ShortsSmith</a>
-   <a href="index.html#about">About</a>
-   <a href="index.html#contact">Contact</a>
-   <a href="resume.pdf">Résumé</a>
-  </nav>
-  <button class="theme" type="button" aria-label="Switch between light and dark">
-   <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
-   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2Z"/></svg>
-  </button>
- </div>
+<header class="nav">
+ <a href="index.html"><b>Nikhil <span>Goud </span>Nathi</b></a>
+ <nav aria-label="Main"><a href="index.html#work" aria-current="page">Work</a><a href="shortssmith.html">ShortsSmith</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
 </header>
-<main id="main"><div class="wrap" id="page">
- <noscript><p style="padding-block:80px">This page needs JavaScript. All projects are on <a href="https://github.com/nikhilnathi2003">GitHub</a>.</p></noscript>
+<main id="main"><div id="page">
+ <noscript><p class="pad" style="padding-block:160px">This page needs JavaScript. All projects are on <a href="https://github.com/nikhilnathi2003">GitHub</a>.</p></noscript>
 </div></main>
-<footer><div class="wrap"><span>© 2026 Nikhil Goud Nathi · Windsor, Ontario</span><span><a href="mailto:nathinikhil28@gmail.com">Email</a> · <a href="https://linkedin.com/in/nikhilnathi">LinkedIn</a> · <a href="https://github.com/nikhilnathi2003">GitHub</a></span></div></footer>
+<footer>
+ <div class="meta label"><span>© 2026 Nikhil Goud Nathi</span><span>Windsor, Ontario</span><span>Built by hand in HTML and CSS</span></div>
+ <div class="fit" data-fit aria-hidden="true"><span class="fit-in">Nikhil Goud Nathi</span></div>
+</footer>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/projects.js"></script>
 <script>
 {
-const arrow = '<span class="arrow" aria-hidden="true">→</span>';
 const id = new URLSearchParams(location.search).get('p');
 const i = PROJECTS.findIndex(p => p.id === id);
 const page = document.getElementById('page');
 if (i < 0) {
-  page.innerHTML = `<a class="textlink back" href="index.html#work">${arrow} All work</a>
-   <div class="phead"><h1>Project not found</h1><p class="lead">That link does not match a project. <a href="index.html#work">See all work</a>.</p></div>`;
+  page.innerHTML = `<section class="phero"><a class="back label" href="index.html#work">← All work</a><h1>Not found</h1>
+   <div class="sub"><p class="label">Project</p><p class="big">That link does not match a project. <a href="index.html#work" style="border-bottom:1px solid">See all work</a>.</p></div></section>`;
 } else {
   const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length], cat = CATS.find(c => c.id === p.cat);
-  document.title = p.title + ' · Nikhil Nathi';
+  document.title = p.title + ' · Nikhil Goud Nathi';
   const media = p.chart
     ? `<img src="assets/img/${p.id}.jpg" alt="${esc(p.title)}: ${esc(p.note)}">`
-    : `<video data-auto muted loop playsinline controls preload="metadata" poster="assets/img/${p.id}.jpg" aria-label="Screen recording of ${esc(p.title)}"><source src="assets/video/${p.id}.mp4" type="video/mp4"></video>`;
+    : `<video controls playsinline preload="none" poster="assets/img/${p.id}.jpg" aria-label="Screen recording of ${esc(p.title)}"><source src="assets/video/${p.id}.mp4" type="video/mp4"></video>`;
   page.innerHTML = `
-  <a class="textlink back" href="index.html#${p.cat}">${arrow} All work</a>
-  <header class="phead">
-   <p class="eyebrow">${esc(cat.title)}</p>
-   <h1>${esc(p.title)}</h1>
-   <p class="lead">${esc(p.what)}</p>
-  </header>
-  <dl class="meta">
-   <div><dt>Team</dt><dd>${esc(p.who)}</dd></div>
-   <div><dt>Built with</dt><dd>${p.stack.map(esc).join(', ')}</dd></div>
-   <div><dt>Code</dt><dd>${p.repo ? `<a href="${GH}${p.repo}">GitHub repository</a>` : 'Private. Available on request.'}</dd></div>
-   <div><dt>Live</dt><dd>${p.live ? `<a href="${p.live}">Open the app</a>` : 'Not hosted publicly'}</dd></div>
-  </dl>
-  <div class="stage${p.tall ? ' tall' : ''}${p.fit ? ' fit' : ''}">${media}</div>
-  <p class="cap">${esc(p.note)}</p>
-  <div class="two">
-   <div>
-    <h2>My part</h2>
-    <p class="big">${esc(p.mine)}</p>
-    <h2>What is in it</h2>
-    <ul class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  <section class="phero">
+   <a class="back label" href="index.html#${p.cat}" data-fade>← All work</a>
+   <h1 data-rise="now"><span class="ln"><span>${esc(p.title)}</span></span></h1>
+   <div class="sub">
+    <p class="label" data-fade>${esc(cat.title)}</p>
+    <div data-fade>
+     <p class="big">${esc(p.what)}</p>
+     <div class="row-btns" style="margin-top:28px">${p.live ? `<a class="pill fill" href="${p.live}">Open the app <span class="arr">↗</span></a>` : ''}${p.repo ? `<a class="pill" href="${GH}${p.repo}">View the code <span class="arr">↗</span></a>` : ''}</div>
+    </div>
    </div>
-   <aside class="side">
-    <span class="label">Built with</span>
-    <ul class="chips">${p.stack.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <span class="label">Links</span>
-    <div class="row">${p.live ? `<a class="btn sm solid" href="${p.live}">Open the app</a>` : ''}${p.repo ? `<a class="btn sm" href="${GH}${p.repo}">View the code</a>` : '<span class="mute">Code on request</span>'}</div>
-   </aside>
-  </div>
-  <a class="next" href="project.html?p=${next.id}"><span class="eyebrow">Next project</span><b>${esc(next.title)} ${arrow}</b></a>`;
-  autoplayInView();
+  </section>
+  <dl class="metabar">
+   <div data-reveal><dt class="label">Team</dt><dd>${esc(p.who)}</dd></div>
+   <div data-reveal><dt class="label">Built with</dt><dd>${p.stack.map(esc).join(', ')}</dd></div>
+   <div data-reveal><dt class="label">Code</dt><dd>${p.repo ? `<a href="${GH}${p.repo}">GitHub</a>` : 'Private. On request.'}</dd></div>
+   <div data-reveal><dt class="label">Live</dt><dd>${p.live ? `<a href="${p.live}">Open the app</a>` : 'Not hosted publicly'}</dd></div>
+  </dl>
+  <div class="stage${p.tall ? ' tall' : ''}${p.fit ? ' fit' : ''}" data-reveal>${media}</div>
+  <p class="cap label">${esc(p.note)}</p>
+  <section class="sec split">
+   <p class="label" data-reveal>(My part)</p>
+   <p class="statement" data-words>${esc(p.mine)}</p>
+  </section>
+  <section class="pad">
+   <h2 class="h-l" data-rise><span class="ln"><span>What is <em>in it</em></span></span></h2>
+   <ol class="points" style="margin-top:clamp(28px,4vw,56px)">${p.points.map((x, k) => `<li data-reveal><span>${String(k + 1).padStart(2, '0')}</span>${esc(x)}</li>`).join('')}</ol>
+  </section>
+  <a class="next on-paper" href="project.html?p=${next.id}">
+   <p class="label">Next project</p>
+   <p class="h-xl">${esc(next.title)} <span class="arr">↗</span></p>
+  </a>`;
 }
+boot();
 }
 </script>
 </body>
