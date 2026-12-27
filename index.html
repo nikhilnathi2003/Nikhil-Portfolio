@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('seen'))d.classList.add('seen')}catch(e){}setTimeout(function(){if(!window.__booted)d.classList.remove('js')},4000)})(document.documentElement)</script>
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -18,10 +18,11 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<div class="curtain" aria-hidden="true"><div class="pre"><span class="label">Nikhil Goud Nathi · Portfolio</span><b>0</b></div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
  <a href="index.html"><b>Nikhil <span>Goud </span>Nathi</b></a>
- <nav aria-label="Main"><a href="index.html#work">Work</a><a href="shortssmith.html">ShortsSmith</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+ <nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="shortssmith.html">ShortsSmith</a><a href="index.html#contact">Contact</a></nav>
 </header>
 <main id="main">
 
@@ -38,8 +39,8 @@
   </h1>
   <div class="hero-bot">
    <p class="role" data-fade>AI Engineer<br>Founder of ShortsSmith</p>
-   <p class="lead" data-fade><b>I build AI products and the systems behind them.</b> Master's student in Applied Computing (AI) at the University of Windsor.</p>
-   <a class="pill" href="#work" data-fade>See the work <span class="arr">↓</span></a>
+   <p class="lead" data-fade><b>I build AI products and the systems behind them.</b> Founder and sole engineer of ShortsSmith, a live AI video product with 110 registered users. Master's student in Applied Computing (AI) at the University of Windsor.</p>
+   <div class="row-btns" data-fade><a class="pill" href="https://linkedin.com/in/nikhilnathi">LinkedIn <span class="arr">↗</span></a><a class="pill" href="https://github.com/nikhilnathi2003">GitHub <span class="arr">↗</span></a><a class="pill fill" href="resume.pdf">Résumé <span class="arr">↗</span></a></div>
   </div>
  </div>
 </section>
@@ -49,66 +50,40 @@
  <span>AI Engineer<i>✦</i></span><span>Founder of ShortsSmith<i>✦</i></span><span><em>Product builder</em><i>✦</i></span><span>Open to a co-op, 2027<i>✦</i></span>
 </div></div>
 
-<section class="sec split">
- <p class="label" data-reveal>(Introduction)</p>
- <p class="statement" data-words>I am the founder and only engineer of <em>ShortsSmith</em>, a live product that turns one sentence into a finished short video. 110 people have signed up, and customers pay for it. Around it, I have built APIs, apps and AI tools, on my own and in teams.</p>
+<section class="sec split" id="about">
+ <p class="label" data-reveal>(About me)</p>
+ <p class="statement" data-words>I study applied AI at the University of Windsor and run <em>ShortsSmith</em> on my own: a live product that turns one sentence into a finished short video. That means I have done every part of it, from the model pipeline and the API to the front end, billing and deployment. I am looking for a co-op where that <em>range</em> is useful.</p>
 </section>
 
 <div class="stats" aria-label="In numbers">
  <div data-reveal><b data-count="110">110</b><span>people registered on ShortsSmith</span></div>
  <div data-reveal><b>1st</b><span>paying customer, through live Stripe billing</span></div>
  <div data-reveal><b data-count="5.70" data-pre="C$">C$5.70</b><span>roughly what a 60-second AI video costs to generate</span></div>
- <div data-reveal><b data-count="10">10</b><span>projects on this page, each with its own write-up</span></div>
+ <div data-reveal><b data-count="8.42">8.42</b><span>CGPA out of 10 in my B.Tech, first class with distinction</span></div>
 </div>
 <p class="asof label">Figures as of December 2026</p>
 
-<a class="feature on-paper" href="shortssmith.html" id="startup">
- <div class="top label"><span>01 · Startup</span><span>Live · shortssmith.com</span></div>
- <h2 class="fit" data-fit data-rise><span class="ln"><span><span class="fit-in">ShortsSmith</span></span></span></h2>
- <div class="grid">
-  <p class="big" data-reveal>Type one sentence. Get back a finished vertical video.</p>
-  <div data-reveal>
-   <dl class="kv">
-    <div><dt>Role</dt><dd>Founder and sole engineer</dd></div>
-    <div><dt>Since</dt><dd>January 2026</dd></div>
-    <div><dt>Users</dt><dd>110 registered</dd></div>
-    <div><dt>Status</dt><dd>Live, with paying customers</dd></div>
-   </dl>
-   <div class="row-btns"><span class="pill fill">Read the case study <span class="arr">↗</span></span></div>
-  </div>
- </div>
-</a>
-
-<section id="work">
- <div class="work-head"><h2 class="h-xl" data-rise><span class="ln"><span>Selected <em>work</em></span></span></h2><sup id="count">(10)</sup></div>
- <div id="cats"></div>
- <noscript><p class="pad mute">The project list needs JavaScript. Everything is also on <a href="https://github.com/nikhilnathi2003">GitHub</a>.</p></noscript>
+<section class="block" id="did">
+ <h2 class="h-l" data-rise><span class="ln"><span>What I've <em>done</em></span></span></h2>
+ <ul class="xp">
+  <li data-reveal><small>2026 – now</small><div><b>Founder and sole engineer <i>· ShortsSmith</i></b><span>Built and run the whole product: full-stack development, the AI video pipeline, GPU workloads, billing and deployment.</span></div></li>
+  <li data-reveal><small>2024</small><div><b>AI and machine learning intern <i>· AICTE, EduSkills</i></b><span>Virtual internship. Training supported by Google for Developers.</span></div></li>
+  <li data-reveal><small>2024</small><div><b>Data engineering intern <i>· AICTE, EduSkills</i></b><span>Virtual internship on the AWS Academy curriculum.</span></div></li>
+  <li data-reveal><small>2023</small><div><b>Android developer intern <i>· AICTE, EduSkills</i></b><span>Virtual internship. Training supported by Google for Developers.</span></div></li>
+  <li data-reveal><small>2023 – 2024</small><div><b>Hackathon coordinator <i>· SR University</i></b><span>Ran coding hackathons for more than 100 competitors. Top 10% finish in the 2023 SRU hackathon.</span></div></li>
+ </ul>
 </section>
 
-<section class="sec" id="about">
- <div class="split">
-  <p class="label" data-reveal>(About)</p>
-  <p class="statement" data-words>I study applied AI at the University of Windsor and run a product on my own. That means I have done every part of it: the model pipeline, the API, the front end, billing and deployment. I am looking for a co-op where that <em>range</em> is useful.</p>
- </div>
- <div class="about-grid">
-  <div class="col" data-reveal>
-   <h3>Experience</h3>
-   <ul class="tl">
-    <li><b>Founder and sole engineer, ShortsSmith</b><small>2026 – now</small><span>Full-stack development, AI pipeline, GPU workloads, billing, deployment.</span></li>
-    <li><b>AI and machine learning virtual intern</b><small>2024</small><span>AICTE and EduSkills. Training supported by Google for Developers.</span></li>
-    <li><b>Data engineering virtual intern</b><small>2024</small><span>AICTE and EduSkills. AWS Academy curriculum.</span></li>
-    <li><b>Android developer virtual intern</b><small>2023</small><span>AICTE and EduSkills. Training supported by Google for Developers.</span></li>
-   </ul>
-  </div>
-  <div class="col" data-reveal>
-   <h3>Education</h3>
-   <ul class="tl">
-    <li><b>Master of Applied Computing, AI stream</b><small>2026 – 2027</small><span>University of Windsor. Expected April 2027.</span></li>
-    <li><b>B.Tech, Computer Science and Engineering</b><small>2021 – 2025</small><span>SR University. CGPA 8.42 out of 10, first class with distinction.</span></li>
-    <li><b>Coding hackathon coordinator</b><small>2023 – 2024</small><span>SR University, for more than 100 competitors. Top 10% finish in the 2023 SRU hackathon.</span></li>
-   </ul>
-  </div>
- </div>
+<section class="block" id="studied">
+ <h2 class="h-l" data-rise><span class="ln"><span>What I <em>studied</em></span></span></h2>
+ <ul class="xp">
+  <li data-reveal><small>2026 – 2027</small><div><b>Master of Applied Computing, AI <i>· University of Windsor</i></b><span>Artificial intelligence stream. Expected April 2027.</span></div></li>
+  <li data-reveal><small>2021 – 2025</small><div><b>B.Tech, Computer Science and Engineering <i>· SR University</i></b><span>CGPA 8.42 out of 10, first class with distinction.</span></div></li>
+ </ul>
+</section>
+
+<section class="block" id="skills">
+ <h2 class="h-l" data-rise><span class="ln"><span>What I <em>work with</em></span></span></h2>
  <dl class="skills">
   <div data-reveal><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Java, C, C++</dd></div>
   <div data-reveal><dt>Web and APIs</dt><dd>FastAPI, Django, Flask, Node.js, Next.js, React, React Native</dd></div>
@@ -116,6 +91,28 @@
   <div data-reveal><dt>Generative media</dt><dd>fal.ai, ElevenLabs, Whisper, FFmpeg, image-to-video models</dd></div>
   <div data-reveal><dt>Infrastructure</dt><dd>PostgreSQL, Supabase, MongoDB, Redis, Docker, Modal, Render, Cloudflare Workers, Stripe</dd></div>
  </dl>
+</section>
+
+<section id="work">
+ <div class="work-head"><h2 class="h-xl" data-rise><span class="ln"><span>Selected <em>work</em></span></span></h2><sup id="count"></sup></div>
+ <a class="feature on-paper" href="shortssmith.html" id="startup" data-cursor="Open">
+  <div class="top label"><span>01 · Startup</span><span>Live · shortssmith.com</span></div>
+  <h3 class="fit" data-fit data-rise><span class="ln"><span><span class="fit-in">ShortsSmith</span></span></span></h3>
+  <div class="grid">
+   <p class="big" data-reveal>Type one sentence. Get back a finished vertical video.</p>
+   <div data-reveal>
+    <dl class="kv">
+     <div><dt>Role</dt><dd>Founder and sole engineer</dd></div>
+     <div><dt>Since</dt><dd>January 2026</dd></div>
+     <div><dt>Users</dt><dd>110 registered</dd></div>
+     <div><dt>Status</dt><dd>Live, with paying customers</dd></div>
+    </dl>
+    <div class="row-btns"><span class="pill fill">Full details and demo videos <span class="arr">↗</span></span></div>
+   </div>
+  </div>
+ </a>
+ <div id="cats"></div>
+ <noscript><p class="pad mute">The project list needs JavaScript. Everything is also on <a href="https://github.com/nikhilnathi2003">GitHub</a>.</p></noscript>
 </section>
 
 <section class="contact on-paper" id="contact">
@@ -129,7 +126,7 @@
 </section>
 </main>
 <footer>
- <div class="meta label"><span>© 2026 Nikhil Goud Nathi</span><span>Windsor, Ontario</span><span>Built by hand in HTML and CSS</span></div>
+ <div class="meta label"><span>© 2026 Nikhil Goud Nathi</span><span><a href="https://linkedin.com/in/nikhilnathi">LinkedIn</a> · <a href="https://github.com/nikhilnathi2003">GitHub</a> · <a href="mailto:nathinikhil28@gmail.com">Email</a></span><span>Windsor, Ontario</span></div>
  <div class="fit" data-fit aria-hidden="true"><span class="fit-in">Nikhil Goud Nathi</span></div>
 </footer>
 <div class="preview" aria-hidden="true"><img alt=""></div>
@@ -140,10 +137,11 @@
 <script src="assets/projects.js"></script>
 <script>
 {
-let n = 0;
+let n = 1;
+const two = x => String(x).padStart(2, '0');
 const item = p => `
- <a class="item" href="project.html?p=${p.id}" data-img="assets/img/${p.thumb || p.id}.jpg" data-fit="${p.fit ? 1 : 0}" data-reveal>
-  <span class="num label">${String(++n).padStart(2, '0')}</span>
+ <a class="item" href="project.html?p=${p.id}" data-img="assets/img/${p.thumb || p.id}.jpg" data-fit="${p.fit ? 1 : 0}" data-cursor="View" data-reveal>
+  <span class="num label">${two(++n)}</span>
   <span class="thumb${p.fit ? ' fit' : ''}"><img src="assets/img/${p.thumb || p.id}.jpg" alt="" loading="lazy"></span>
   <h4>${esc(p.title)}</h4>
   <span class="meta"><b>${esc(p.who)}</b>${p.stack.slice(0, 3).map(esc).join(' · ')}</span>
@@ -151,7 +149,7 @@ const item = p => `
  </a>`;
 document.getElementById('cats').innerHTML = CATS.map((c, i) => `
  <section class="cat" id="${c.id}">
-  <div class="cat-top" data-reveal><h3>${esc(c.title)}</h3><span class="label">0${i + 2} / 0${CATS.length + 1}</span></div>
+  <div class="cat-top" data-reveal><h3>${esc(c.title)}</h3><span class="label">${two(i + 2)} / ${two(CATS.length + 1)}</span></div>
   <div class="list">${PROJECTS.filter(p => p.cat === c.id).map(item).join('')}</div>
   ${c.id === 'research' ? `<div class="more">${MORE.map(m => `<div class="item" data-reveal><span class="num label">+</span><h4>${esc(m[0])}</h4><p>${esc(m[1])}</p></div>`).join('')}</div>` : ''}
  </section>`).join('');

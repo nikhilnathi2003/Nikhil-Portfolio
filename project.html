@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('seen'))d.classList.add('seen')}catch(e){}setTimeout(function(){if(!window.__booted)d.classList.remove('js')},4000)})(document.documentElement)</script>
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
@@ -12,16 +12,17 @@
 <meta name="description" content="A project by Nikhil Goud Nathi.">
 </head>
 <body>
+<div class="curtain" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
  <a href="index.html"><b>Nikhil <span>Goud </span>Nathi</b></a>
- <nav aria-label="Main"><a href="index.html#work" aria-current="page">Work</a><a href="shortssmith.html">ShortsSmith</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+ <nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#work" aria-current="page">Work</a><a href="shortssmith.html">ShortsSmith</a><a href="index.html#contact">Contact</a></nav>
 </header>
 <main id="main"><div id="page">
  <noscript><p class="pad" style="padding-block:160px">This page needs JavaScript. All projects are on <a href="https://github.com/nikhilnathi2003">GitHub</a>.</p></noscript>
 </div></main>
 <footer>
- <div class="meta label"><span>© 2026 Nikhil Goud Nathi</span><span>Windsor, Ontario</span><span>Built by hand in HTML and CSS</span></div>
+ <div class="meta label"><span>© 2026 Nikhil Goud Nathi</span><span><a href="https://linkedin.com/in/nikhilnathi">LinkedIn</a> · <a href="https://github.com/nikhilnathi2003">GitHub</a> · <a href="mailto:nathinikhil28@gmail.com">Email</a></span><span>Windsor, Ontario</span></div>
  <div class="fit" data-fit aria-hidden="true"><span class="fit-in">Nikhil Goud Nathi</span></div>
 </footer>
 <script src="assets/vendor/gsap.min.js"></script>
@@ -35,17 +36,17 @@ const id = new URLSearchParams(location.search).get('p');
 const i = PROJECTS.findIndex(p => p.id === id);
 const page = document.getElementById('page');
 if (i < 0) {
-  page.innerHTML = `<section class="phero"><a class="back label" href="index.html#work">← All work</a><h1>Not found</h1>
+  page.innerHTML = `<section class="phero"><a class="back label" href="index.html#work">← Back to main page</a><h1>Not found</h1>
    <div class="sub"><p class="label">Project</p><p class="big">That link does not match a project. <a href="index.html#work" style="border-bottom:1px solid">See all work</a>.</p></div></section>`;
 } else {
-  const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length], cat = CATS.find(c => c.id === p.cat);
+  const p = PROJECTS[i], next = PROJECTS[i + 1], cat = CATS.find(c => c.id === p.cat);
   document.title = p.title + ' · Nikhil Goud Nathi';
   const media = p.chart
     ? `<img src="assets/img/${p.id}.jpg" alt="${esc(p.title)}: ${esc(p.note)}">`
-    : `<video controls playsinline preload="none" poster="assets/img/${p.id}.jpg" aria-label="Screen recording of ${esc(p.title)}"><source src="assets/video/${p.id}.mp4" type="video/mp4"></video>`;
+    : `<video controls playsinline preload="none" poster="assets/img/${p.id}.jpg" aria-label="Demo video of ${esc(p.title)}"><source src="assets/video/${p.id}.mp4" type="video/mp4"></video>`;
   page.innerHTML = `
   <section class="phero">
-   <a class="back label" href="index.html#${p.cat}" data-fade>← All work</a>
+   <a class="back label" href="index.html#${p.cat}" data-fade>← Back to main page</a>
    <h1 data-rise="now"><span class="ln"><span>${esc(p.title)}</span></span></h1>
    <div class="sub">
     <p class="label" data-fade>${esc(cat.title)}</p>
@@ -61,6 +62,9 @@ if (i < 0) {
    <div data-reveal><dt class="label">Code</dt><dd>${p.repo ? `<a href="${GH}${p.repo}">GitHub</a>` : 'Private. On request.'}</dd></div>
    <div data-reveal><dt class="label">Live</dt><dd>${p.live ? `<a href="${p.live}">Open the app</a>` : 'Not hosted publicly'}</dd></div>
   </dl>
+  <section class="block" style="padding-top:clamp(50px,7vw,110px)">
+   <h2 class="h-l" data-rise><span class="ln"><span>${p.chart ? 'The <em>result</em>' : 'Demo <em>video</em>'}</span></span></h2>
+  </section>
   <div class="stage${p.tall ? ' tall' : ''}${p.fit ? ' fit' : ''}" data-reveal>${media}</div>
   <p class="cap label">${esc(p.note)}</p>
   <section class="sec split">
@@ -70,10 +74,11 @@ if (i < 0) {
   <section class="pad">
    <h2 class="h-l" data-rise><span class="ln"><span>What is <em>in it</em></span></span></h2>
    <ol class="points" style="margin-top:clamp(28px,4vw,56px)">${p.points.map((x, k) => `<li data-reveal><span>${String(k + 1).padStart(2, '0')}</span>${esc(x)}</li>`).join('')}</ol>
+   <div class="row-btns" style="margin-top:clamp(40px,5vw,72px)" data-reveal><a class="pill" href="index.html#${p.cat}">← Back to main page</a>${p.repo ? `<a class="pill fill" href="${GH}${p.repo}">View the code <span class="arr">↗</span></a>` : ''}</div>
   </section>
-  <a class="next on-paper" href="project.html?p=${next.id}">
+  <a class="next on-paper" href="${next ? 'project.html?p=' + next.id : 'shortssmith.html'}" data-cursor="Next">
    <p class="label">Next project</p>
-   <p class="h-xl">${esc(next.title)} <span class="arr">↗</span></p>
+   <p class="h-xl">${esc(next ? next.title : 'ShortsSmith')} <span class="arr">↗</span></p>
   </a>`;
 }
 boot();

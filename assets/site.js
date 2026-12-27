@@ -37,6 +37,7 @@ function splitWords(el) {
 }
 
 function boot() {
+  window.__booted = true;
   fitText();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitText(); if (motion) ScrollTrigger.refresh(); });
   addEventListener('resize', fitText);
@@ -52,14 +53,45 @@ function boot() {
       gsap.ticker.lagSmoothing(0);
     }
 
+    // A sheet covers the page on arrival and lifts away. On the first visit of a session the main page counts to 100 first.
+    // The same sheet rises to cover the page before a link to another page is followed.
+    let intro = 0;
+    const curtain = document.querySelector('.curtain');
+    if (curtain) {
+      const pct = curtain.querySelector('.pre b');
+      let first = false;
+      try { first = !!pct && !sessionStorage.getItem('seen'); sessionStorage.setItem('seen', '1'); } catch (e) {}
+      if (first) {
+        const o = { v: 0 };
+        gsap.timeline().to(o, { v: 100, duration: 1.2, ease: 'power2.inOut', onUpdate: () => { pct.textContent = Math.round(o.v); } })
+          .to(curtain, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '+=0.12');
+        intro = 1.75;
+      } else {
+        curtain.classList.add('quiet');
+        gsap.to(curtain, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' });
+        intro = 0.3;
+      }
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || a.target === '_blank') return;
+        const u = new URL(a.href, location.href);
+        if (u.origin !== location.origin || /\.pdf$/i.test(u.pathname)) return;
+        if (u.pathname === location.pathname && u.search === location.search) return;
+        e.preventDefault();
+        curtain.classList.add('quiet');
+        gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'expo.inOut', onComplete: () => { location.href = a.href; } });
+      });
+      addEventListener('pageshow', e => { if (e.persisted) gsap.set(curtain, { yPercent: -100 }); });
+    }
+
     // Lines of lettering rise out of a mask: straight away in the first screen, on arrival further down.
     document.querySelectorAll('[data-rise]').forEach(el => {
       const lines = el.querySelectorAll('.ln > span');
-      const tween = () => gsap.fromTo(lines, { yPercent: 112, y: 0 }, { yPercent: 0, duration: 1.25, ease, stagger: 0.09, delay: el.dataset.rise === 'now' ? 0.15 : 0 });
+      const tween = () => gsap.fromTo(lines, { yPercent: 112, y: 0 }, { yPercent: 0, duration: 1.25, ease, stagger: 0.09, delay: el.dataset.rise === 'now' ? intro + 0.1 : 0 });
       if (el.dataset.rise === 'now') tween();
       else { gsap.set(lines, { yPercent: 112, y: 0 }); ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: tween }); }
     });
-    gsap.fromTo('[data-fade]', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.75 });
+    gsap.fromTo('[data-fade]', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: intro + 0.7 });
 
     // Everything else fades up as it comes into view.
     gsap.set('[data-reveal]', { opacity: 0, y: 44 });
@@ -92,6 +124,26 @@ function boot() {
       });
     }
 
+    // A dot follows the pointer, grows over links, and names the action over projects. Buttons lean toward the pointer.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<span></span>';
+      document.body.appendChild(c);
+      const cx = gsap.quickTo(c, 'x', { duration: 0.3, ease: 'power3' }), cy = gsap.quickTo(c, 'y', { duration: 0.3, ease: 'power3' });
+      addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); c.classList.add('on'); });
+      document.addEventListener('mouseleave', () => c.classList.remove('on'));
+      document.addEventListener('mouseover', e => {
+        const big = e.target.closest('[data-cursor]');
+        c.classList.toggle('big', !!big);
+        c.classList.toggle('link', !big && !!e.target.closest('a,button'));
+        if (big) c.firstChild.textContent = big.dataset.cursor;
+      });
+      document.querySelectorAll('.pill').forEach(b => {
+        const mx = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3' }), my = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3' });
+        b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.22); my((e.clientY - r.top - r.height / 2) * 0.3); });
+        b.addEventListener('mouseleave', () => { mx(0); my(0); });
+      });
+    }
+
     // On wide screens a pinned row of cards slides sideways as you scroll.
     gsap.matchMedia().add('(min-width: 901px)', () => {
       document.querySelectorAll('.hscroll').forEach(sec => {
@@ -114,7 +166,7 @@ function boot() {
   } catch (err) {
     // If anything goes wrong, show the page plainly rather than leave it hidden.
     root.classList.remove('js');
-    document.querySelectorAll('[data-reveal],[data-fade],.ln > span').forEach(e => e.removeAttribute('style'));
+    document.querySelectorAll('[data-reveal],[data-fade],.ln > span,.curtain').forEach(e => e.removeAttribute('style'));
     console.error(err);
   }
 }
